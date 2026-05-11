@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager
 
-# Testing opencode
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from mcp_instance import mcp  # FastMCP server instance
+from mcp_instance import mcp 
+
+import os
 
 
 @asynccontextmanager
@@ -24,3 +25,8 @@ app.add_middleware(
 
 app.mount("/", mcp.streamable_http_app())
 
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    
+    mcp.run(transport="sse", host="0.0.0.0", port=port)
